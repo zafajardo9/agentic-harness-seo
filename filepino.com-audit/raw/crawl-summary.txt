@@ -1,0 +1,27 @@
+status Counter({200: 499, "TimeoutError('The read operation timed out')": 1})
+non-200 [('https://www.filepino.com/effect-of-the-corporation-code-to-filipino-businessmen/', None, "TimeoutError('The read operation timed out')")]
+redirected [('https://www.filepino.com/what-every-startup-should-outsource/', 'https://www.filepino.com/why-your-company-should-outsource-in-the-philippines/')]
+noindex [('https://www.filepino.com/metform-form/sidebar-article-form/', 'noindex,nofollow'), ('https://www.filepino.com/metform-form/new-form-1742191079/', 'noindex,nofollow'), ('https://www.filepino.com/metform-form/new-form-1733475436/', 'noindex,nofollow'), ('https://www.filepino.com/metform-form/search/', 'noindex,nofollow')]
+robots values Counter({'max-image-preview:large': 495, 'noindex,nofollow': 4})
+canon mismatch []
+no canon []
+h1 counts Counter({1: 483, 0: 12, 2: 4})
+h1 0 ['https://www.filepino.com/our-team/', 'https://www.filepino.com/post-formation/', 'https://www.filepino.com/philippine-visas/', 'https://www.filepino.com/business-compliance/', 'https://www.filepino.com/company-formation/', 'https://www.filepino.com/elementskit-content/dynamic-content-megamenu-menuitem1680/', 'https://www.filepino.com/elementskit-content/dynamic-content-megamenu-menuitem19/', 'https://www.filepino.com/elementskit-content/dynamic-content-megamenu-menuitem279/', 'https://www.filepino.com/metform-form/sidebar-article-form/', 'https://www.filepino.com/metform-form/new-form-1742191079/', 'https://www.filepino.com/metform-form/new-form-1733475436/', 'https://www.filepino.com/metform-form/search/']
+h1 >1 examples [('https://www.filepino.com/ebooks/', ['Ebooks', 'Free Business eBooks and Other Digital Resources']), ('https://www.filepino.com/privacy-policy/', ['Privacy Policy', 'Privacy Policy']), ('https://www.filepino.com/visa-small-services/', ['Small Services', 'Visa Service Hub']), ('https://www.filepino.com/ebooks/business-startup/', ['Business Startup', 'Business Startup'])]
+dup titles [('Why Your Company Should Outsource in the Philippines', 2)]
+missing md 5 ['https://www.filepino.com/try-test/', 'https://www.filepino.com/comment-approval/', 'https://www.filepino.com/category/featured/', 'https://www.filepino.com/elementskit-content/dynamic-content-megamenu-menuitem19/', 'https://www.filepino.com/metform-form/new-form-1742191079/']
+dup md [('Learn why your company should outsource to the Philippines, including cost savin', 2), ('Take a deep dive into Philippine business culture, exploring key aspects such as', 2)]
+title>60 194 title<30 [('https://www.filepino.com/ebooks/', 'Ebooks - FilePino'), ('https://www.filepino.com/try-test/', 'Try Test - FilePino'), ('https://www.filepino.com/contact-us/', 'Contact Us - FilePino'), ('https://www.filepino.com/privacy-policy/', 'Privacy Policy - FilePino'), ('https://www.filepino.com/visa-small-services/', 'Small Services - FilePino'), ('https://www.filepino.com/ebooks/business-startup/', 'Business Startup - FilePino'), ('https://www.filepino.com/podcast/', 'Podcast - FilePino'), ('https://www.filepino.com/careers/', 'Careers'), ('https://www.filepino.com/comment-approval/', 'Comment Approval - FilePino'), ('https://www.filepino.com/category/bpo-consulting/', 'BPO Consulting - FilePino'), ('https://www.filepino.com/category/business-advice/', 'Business Advice - FilePino'), ('https://www.filepino.com/category/payroll-management/', 'Payroll Management - FilePino'), ('https://www.filepino.com/category/run-a-business/', 'Run a Business - FilePino'), ('https://www.filepino.com/category/start-a-business/', 'Start a Business - FilePino'), ('https://www.filepino.com/category/background-check/', 'Background Checks - FilePino')]
+md>160 275 md<70 7
+lowest wc [('/metform-form/new-form-1733475436/', 154), ('/metform-form/search/', 154), ('/metform-form/new-form-1742191079/', 155), ('/elementskit-content/dynamic-content-megamenu-menuitem19/', 156), ('/metform-form/sidebar-article-form/', 173), ('/elementskit-content/dynamic-content-megamenu-menuitem1680/', 231), ('/elementskit-content/dynamic-content-megamenu-menuitem279/', 231), ('/try-test/', 736), ('/comment-approval/', 736), ('/payment-form/', 757), ('/post-formation/', 808), ('/philippine-visas/', 808), ('/business-compliance/', 810), ('/company-formation/', 810), ('/contact-us/', 863), ('/ebooks/', 981), ('/ebooks/business-startup/', 1033), ('/category/featured/', 1112), ('/category/bpo-consulting/', 1121), ('/philippine-business-blog/', 1176), ('/our-team/', 1188), ('/hr-legal-templates-purchase-form/', 1190), ('/podcast/', 1191), ('/notary-filing-services-philippines/', 1210), ('/australian-visa/', 1233)]
+median wc 1923
+posts 485 median wc posts 1943
+imgs 12964 noalt 6675 pages w/ noalt 499
+no og:image 14
+hreflang pages 0
+x-robots Counter({None: 496, 'noindex': 3})
+fetch time median 0.38 p90 1.64 max 11.21
+bytes median 234729
+published years [('', 14), ('2013', 3), ('2016', 8), ('2017', 33), ('2018', 31), ('2019', 47), ('2020', 20), ('2021', 29), ('2022', 37), ('2023', 36), ('2024', 99), ('2025', 115), ('2026', 27)]
+modified years [('', 14), ('2024', 1), ('2025', 61), ('2026', 423)]
+internal links median 51

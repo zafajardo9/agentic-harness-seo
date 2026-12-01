@@ -1,0 +1,381 @@
+{
+  "summary": {
+    "health_score": 60,
+    "business_type": "Professional services (corporate services / company formation) — hybrid local (BGC, Taguig office) + publisher (517-post blog)",
+    "top_findings": [
+      "Outdated/incorrect regulatory facts on YMYL pages (e.g. PHP 5,000 minimum capital, abolished BIR PHP 500 fee)",
+      "Bulk 'Updated: Aug 14, 2026' stamp on ~400 unchanged posts",
+      "15+ pages cannibalizing 'register a corporation/business in the Philippines'",
+      "Three sitewide scripts (jQuery slim, Popper, Bootstrap) blocked by stale SRI hashes",
+      "Mobile first view covered by promo modal + cookie banner + chat bubble; no CTA visible"
+    ],
+    "quick_wins": [
+      "Fix footer logo link (dead staging domain) and the broken nominee-director link",
+      "Exclude elementskit_content and metform-form from the sitemap; delete /try-test/ and /comment-approval/",
+      "Exclude the three SRI-tagged scripts from LiteSpeed optimization",
+      "Unify address/postal code/phone and remove the zero-width space from the schema email",
+      "Point robots.txt Sitemap to the www sitemap; add HSTS and basic security headers"
+    ]
+  },
+  "categories": [
+    {
+      "name": "Technical SEO",
+      "score": 70,
+      "what_works": [
+        "Server-rendered HTML (not a SPA); content visible without JS",
+        "Self-referencing canonicals on all 499 crawled pages, no mismatches",
+        "HTTPS everywhere, HTTP/2 + HTTP/3, LiteSpeed/hcdn edge cache",
+        "/wp-json/wp/v2/users and xmlrpc.php return 403; ?author=1 returns 404",
+        "All AI and search crawler user agents receive HTTP 200"
+      ],
+      "findings": [
+        {
+          "title": "Sitewide JavaScript blocked by stale SRI integrity hashes",
+          "severity": "High",
+          "description": "Three LiteSpeed-optimized scripts (jQuery 3.5.1 slim, Popper, Bootstrap 4.6.2) carry integrity=sha384 hashes that do not match the bytes served (verified by recomputing SHA-384 on 2026-11-25). Browsers refuse to execute them for every visitor.",
+          "recommendation": "Exclude these files from LiteSpeed JS optimization/localization, or strip the integrity attributes; then confirm dropdowns, modals and accordions work and the console is clean."
+        },
+        {
+          "title": "Noindexed URLs listed in the XML sitemap",
+          "severity": "High",
+          "description": "elementskit_content (3 URLs, X-Robots-Tag noindex) and metform-form (4 URLs, meta noindex,nofollow) sitemaps are in the AIOSEO index.",
+          "recommendation": "In AIOSEO > Sitemaps, exclude the elementskit_content and metform-form post types."
+        },
+        {
+          "title": "Footer logo links to a dead staging domain on every page",
+          "severity": "Medium",
+          "description": "The footer logo href is https://filepino.eunika.site/, which does not resolve. Also /company-incorporation-services-philippines/ links to http://nominee-director-services/ (invalid host).",
+          "recommendation": "Point the footer logo to https://www.filepino.com/ and fix the nominee link to /nominee-director-services/."
+        },
+        {
+          "title": "Test and utility pages are indexable",
+          "severity": "Medium",
+          "description": "/try-test/, /comment-approval/ and /payment-form/ (plus *-form pages and /sitemap/) are indexable and in the sitemap.",
+          "recommendation": "Delete /try-test/ and /comment-approval/ (410 or redirect); set noindex on form/utility pages and remove them from the sitemap."
+        },
+        {
+          "title": "robots.txt declares the apex-host sitemap; apex sitemap answers 200",
+          "severity": "Medium",
+          "description": "Sitemap: https://filepino.com/sitemap.xml serves 200 directly while the apex homepage 301s to www. http://filepino.com takes two hops to reach https://www.",
+          "recommendation": "Declare https://www.filepino.com/sitemap.xml and 301 every apex/HTTP URL straight to https://www in one hop."
+        },
+        {
+          "title": "Missing security headers",
+          "severity": "Medium",
+          "description": "No HSTS, X-Content-Type-Options, X-Frame-Options/frame-ancestors or Referrer-Policy; x-powered-by: PHP/8.2.36 is exposed.",
+          "recommendation": "Add the headers at Hostinger/LiteSpeed (.htaccess) and remove x-powered-by."
+        },
+        {
+          "title": "Blog pagination is noindex,nofollow",
+          "severity": "Medium",
+          "description": "/philippine-business-blog/page/2/ is noindex,nofollow with a canonical to page 1, cutting crawl paths to older posts.",
+          "recommendation": "Make paginated archives self-canonical and indexable (or at least noindex,follow)."
+        },
+        {
+          "title": "Sitemap lists a redirect and duplicate entries",
+          "severity": "Low",
+          "description": "/what-every-startup-should-outsource/ 301s but is listed; /ideal-services-to-outsource-to-the-philippines/ and /opc-vs-sole-proprietorship/ appear twice; category lastmod is 1970-01-01.",
+          "recommendation": "Remove the redirected URL, dedupe, and drop lastmod for taxonomy entries."
+        },
+        {
+          "title": "One post timed out (>30s)",
+          "severity": "Low",
+          "description": "/effect-of-the-corporation-code-to-filipino-businessmen/ timed out during the crawl.",
+          "recommendation": "Retest; if slow, check the page for heavy embeds or uncached queries."
+        },
+        {
+          "title": "No IndexNow",
+          "severity": "Info",
+          "description": "No IndexNow key found.",
+          "recommendation": "Optional: enable IndexNow for Bing/Yandex via plugin."
+        }
+      ]
+    },
+    {
+      "name": "Content Quality",
+      "score": 48,
+      "what_works": [
+        "Broad topic coverage of Philippine incorporation, tax, HR, visas and IP",
+        "Recent posts (e.g. spouse visa, Oct 2026) cite primary sources and are well structured",
+        "No AI-pattern or templated-metadata problems detected",
+        "About page gives a specific founder history"
+      ],
+      "findings": [
+        {
+          "title": "Bulk 'Updated' date stamp on unchanged content",
+          "severity": "Critical",
+          "description": "About 380-482 URLs carry dateModified 2026-08-14 (stamped within ~30 minutes), including 2013-2019 posts whose content was not revised; readers see 'Updated: August 14, 2026'.",
+          "recommendation": "Stop bulk re-saves; restore real modified dates where possible and only show 'Updated' when content materially changes."
+        },
+        {
+          "title": "Outdated or incorrect regulatory facts (YMYL)",
+          "severity": "Critical",
+          "description": "The incorporation service page FAQ says companies can incorporate 'with as little as PHP 5,000 capital' (Revised Corporation Code, RA 11232, removed the general minimum); several posts present the abolished BIR PHP 500 annual registration fee as current, cite the old Corporation Code, describe the retired SEC system or old SEC office, and give the old retail-trade minimum. SEC fee totals conflict (PHP 3,310 vs ~PHP 11,000).",
+          "recommendation": "Have the firm's lawyers/CPAs review the top-traffic regulatory pages first, correct facts, publish one canonical fee table with an 'as of' date, and add a review cadence."
+        },
+        {
+          "title": "No named authors, reviewers or disclaimers",
+          "severity": "High",
+          "description": "All posts are credited to a 'FilePino' Person with a default avatar; only 1 of 412 posts has a disclaimer, though the firm has attorneys on staff.",
+          "recommendation": "Add lawyer/CPA bylines or 'Reviewed by' boxes with credentials, author pages, and a short legal disclaimer."
+        },
+        {
+          "title": "Almost no primary-source citations",
+          "severity": "High",
+          "description": "336 of 412 posts (82%) link no .gov.ph, Official Gazette or LawPhil source.",
+          "recommendation": "Link SEC, BIR, DOLE, BI, IPOPHL issuances and laws inline next to each fee, deadline and rule."
+        },
+        {
+          "title": "Conflicting business facts across the homepage",
+          "severity": "High",
+          "description": "Homepage shows two head offices: 1212 High Street South Corporate Plaza Tower 2 (1634) and Unit 1007 One World Place (1635); schema uses 1630; five phone numbers appear.",
+          "recommendation": "Pick one official address/postal code and phone set; apply to header popup, footer, contact page, schema and GBP."
+        },
+        {
+          "title": "Trust signals read poorly to crawlers",
+          "severity": "Medium",
+          "description": "Stat counter renders '0 + Clients Worldwide' in HTML; government logos (BI, PAGCOR) shown as 'Partners and Accreditations' without explanation and with empty alt; testimonials are first-name only.",
+          "recommendation": "Render the real number server-side, explain each accreditation and link to proof, and use fuller attributed testimonials."
+        },
+        {
+          "title": "Thin hub, test and team pages",
+          "severity": "Medium",
+          "description": "/company-formation/, /philippine-visas/, /business-compliance/, /post-formation/ are ~80 words of unique copy with no H1; /our-team/ has no H1 and first names only.",
+          "recommendation": "Merge or expand hubs (see Content Architecture), add H1s, and give the team page full names, roles and credentials."
+        },
+        {
+          "title": "75 pre-2019 posts, some year-bound or obsolete",
+          "severity": "Medium",
+          "description": "E.g. /home-based-business-ideas-for-2018/, 2018 withholding updates, 8 overlapping 2018 data-privacy posts.",
+          "recommendation": "Update, merge or prune (410/redirect) by traffic and accuracy."
+        }
+      ]
+    },
+    {
+      "name": "On-Page SEO",
+      "score": 62,
+      "what_works": [
+        "483 of 499 pages have exactly one H1",
+        "Unique titles on all but one pair",
+        "Meta descriptions present on all but 5 pages"
+      ],
+      "findings": [
+        {
+          "title": "Severe keyword cannibalization on incorporation/registration",
+          "severity": "High",
+          "description": "15+ URLs target 'register a corporation/business in the Philippines'; two posts co-rank while the SEC service page with the same title does not; five service pages overlap on formation.",
+          "recommendation": "Consolidate to one guide + one business-registration guide + cost post + /company-incorporation-services-philippines/; 301 the rest (list in findings/cluster.md)."
+        },
+        {
+          "title": "Homepage and posts don't link to money pages",
+          "severity": "High",
+          "description": "Homepage service cards link to thin hubs (/company-formation/, /philippine-visas/) rather than the service pages; the 9G requirements post (which ranks) doesn't link to /9g-work-visa-philippines/.",
+          "recommendation": "Link homepage cards to the real service pages and add contextual links from every ranking post to its service hub."
+        },
+        {
+          "title": "Service-page titles miss the head term; broken meta",
+          "severity": "Medium",
+          "description": "The 9G page title/H1 omit '9G'; the incorporation page meta description is ~450 chars and starts 'Company Incorporation ServicesCompany incorporation...'.",
+          "recommendation": "Rewrite titles to lead with the head term; rewrite metas to ~150 chars."
+        },
+        {
+          "title": "Over-long titles and descriptions",
+          "severity": "Low",
+          "description": "194 titles >60 chars (75 still carry the long brand suffix); 275 descriptions >160 chars; 5 missing; 2 duplicated.",
+          "recommendation": "Shorten the AIOSEO title template suffix to ' | FilePino' and fix the outliers."
+        },
+        {
+          "title": "Missing or duplicate H1s",
+          "severity": "Low",
+          "description": "12 pages without H1 (5 indexable core pages); 4 pages with two H1s.",
+          "recommendation": "Add one H1 per page."
+        }
+      ]
+    },
+    {
+      "name": "Schema / Structured Data",
+      "score": 62,
+      "what_works": [
+        "All JSON-LD valid and server-rendered",
+        "BlogPosting with dates on posts",
+        "LocalBusiness block with address, hours and sameAs on homepage"
+      ],
+      "findings": [
+        {
+          "title": "LocalBusiness is homepage-only, generic and disconnected",
+          "severity": "High",
+          "description": "Hand-added LocalBusiness duplicates the AIOSEO Organization, lacks geo/hasMap/areaServed, uses postal code 1630.",
+          "recommendation": "Replace with one ProfessionalService node linked to the Organization @id, with the verified address, geo and sameAs (snippet A in findings/schema.md)."
+        },
+        {
+          "title": "No Service schema on 41 service pages",
+          "severity": "High",
+          "description": "Sampled service pages are typed WebPage only.",
+          "recommendation": "Add Service with provider, areaServed and serviceType (snippet B)."
+        },
+        {
+          "title": "Author is the brand, and Organization email contains a zero-width space",
+          "severity": "Medium",
+          "description": "Author Person 'FilePino'; Organization email has a trailing U+200B; Organization has no sameAs.",
+          "recommendation": "Use real Person authors; clean the email in AIOSEO; add sameAs to Organization."
+        },
+        {
+          "title": "No Person schema on /our-team/; inconsistent breadcrumbs",
+          "severity": "Low",
+          "description": "Breadcrumbs repeat 'Home' and the homepage @id lacks a trailing slash.",
+          "recommendation": "Add Person entries and fix the breadcrumb settings."
+        },
+        {
+          "title": "No FAQPage / Review markup",
+          "severity": "Info",
+          "description": "FAQ rich results were retired for all sites on 2026-05-07; self-serving reviews aren't eligible.",
+          "recommendation": "No action needed."
+        }
+      ]
+    },
+    {
+      "name": "Performance (CWV)",
+      "score": 62,
+      "what_works": [
+        "Edge cache HIT and ~0.13s TTFB on cached pages",
+        "Single combined stylesheet",
+        "Lazy loading, width/height on most images",
+        "No bfcache blockers; speculation-rules prefetch"
+      ],
+      "findings": [
+        {
+          "title": "Core Web Vitals unmeasured",
+          "severity": "High",
+          "description": "No CrUX API key; keyless PageSpeed Insights hit its rate limit; hcdn returned 403 to headless lab runs. Score is an estimate.",
+          "recommendation": "Add a Google API key (CrUX + PSI) and re-run, or run PSI manually."
+        },
+        {
+          "title": "Heavy JavaScript and overlapping plugins",
+          "severity": "High",
+          "description": "~56 script tags on the homepage, ~50 non-deferred; WPForms, Forminator and MetForm all load; reCAPTCHA loaded three ways; PonkoForm popup loader sitewide.",
+          "recommendation": "Consolidate to one form plugin, load reCAPTCHA only on form pages, delay non-critical JS."
+        },
+        {
+          "title": "Large Elementor DOM and duplicated header markup",
+          "severity": "Medium",
+          "description": "~286KB HTML, ~2,000 tags, 351 Elementor wrappers; logo and banner duplicated in header.",
+          "recommendation": "Enable Elementor Optimized DOM / Flexbox containers; remove the duplicate header."
+        },
+        {
+          "title": "LCP priority inconsistent",
+          "severity": "Medium",
+          "description": "Service page LCP image has no fetchpriority/preload; homepage hero banners are lazy-loaded.",
+          "recommendation": "Set fetchpriority=high and no lazy loading on each template's LCP image."
+        }
+      ]
+    },
+    {
+      "name": "AI Search Readiness",
+      "score": 60,
+      "what_works": [
+        "All AI crawlers (GPTBot, ClaudeBot, PerplexityBot, OAI-SearchBot, Google-Extended) get 200",
+        "Server-rendered content, 17 landmarks, real buttons/links",
+        "Newer posts open with direct answers and question headings"
+      ],
+      "findings": [
+        {
+          "title": "Weak citability on regulatory guides",
+          "severity": "High",
+          "description": "No sources or 'as of' dates on fees; no tables for fees/timelines; service pages open with sales copy.",
+          "recommendation": "Lead with a 40-60 word answer, add fee/timeline/eligibility tables with sources and dates."
+        },
+        {
+          "title": "Thin brand entity",
+          "severity": "Medium",
+          "description": "No Wikidata; Organization lacks sameAs; 'FilePino' autocorrects to 'Filipino' in several engines.",
+          "recommendation": "Connect sameAs, create a Wikidata item, build consistent third-party profiles."
+        },
+        {
+          "title": "Forms not completable by agents",
+          "severity": "Low",
+          "description": "reCAPTCHA v2 checkbox and placeholder-only labels on contact forms; /contact-us/ has three forms.",
+          "recommendation": "Add visible/sr-only labels and one primary form; captcha is a deliberate spam trade-off."
+        },
+        {
+          "title": "No llms.txt, Content-Signal or Markdown delivery",
+          "severity": "Info",
+          "description": "All 404 / absent. Optional; Google Search ignores llms.txt.",
+          "recommendation": "Optional: publish llms.txt listing key service and guide pages."
+        }
+      ]
+    },
+    {
+      "name": "Images",
+      "score": 65,
+      "what_works": [
+        "WebP served via content negotiation (WebP Express)",
+        "Most images have width/height and srcset",
+        "No images missing the alt attribute entirely"
+      ],
+      "findings": [
+        {
+          "title": "Meaningful images with empty alt",
+          "severity": "Medium",
+          "description": "34 of 56 homepage images have alt=\"\" — most are decorative icons (fine), but service icons, banners and partner/accreditation logos are also empty.",
+          "recommendation": "Add descriptive alt to service icons, banners and partner logos; leave decorative icons empty."
+        },
+        {
+          "title": "Hero/banner images lazy-loaded",
+          "severity": "Low",
+          "description": "Homepage banner slides use loading=lazy.",
+          "recommendation": "Don't lazy-load above-the-fold images."
+        }
+      ]
+    }
+  ],
+  "action_plan": {
+    "phases": [
+      {
+        "name": "Phase 1: Critical Fixes",
+        "timeframe": "Week 1",
+        "items": [
+          "Fix SRI-blocked scripts (LiteSpeed exclusion) and verify site JS works",
+          "Correct the PHP 5,000 capital FAQ and other flagged regulatory errors on service pages",
+          "Fix footer staging link and nominee link",
+          "Clean sitemap: drop noindexed types, redirect, duplicates; remove test pages",
+          "Unify NAP (address, postal code, phones, email) across site and schema"
+        ]
+      },
+      {
+        "name": "Phase 2: High-Impact Improvements",
+        "timeframe": "Weeks 2-3",
+        "items": [
+          "Consolidate incorporation/registration cluster and 301 duplicates",
+          "Link homepage and ranking posts to service pages; add H1s to hubs",
+          "Tame mobile overlays: delay promo modal, compact cookie banner, CTA under H1",
+          "Add ProfessionalService + Service schema; fix author schema",
+          "Security headers, robots.txt sitemap host, one-hop redirects, pagination follow"
+        ]
+      },
+      {
+        "name": "Phase 3: Content & Authority",
+        "timeframe": "Month 2",
+        "items": [
+          "Lawyer/CPA review + bylines on top 50 regulatory pages, with sources and 'as of' dates",
+          "Restore real modified dates; publish one fee table and timelines",
+          "Publish fee bands/packages; simplify contact form",
+          "Reviews program (Google), Wikidata/sameAs, PH directory citations",
+          "Merge duplicate posts; prune or update pre-2019 posts"
+        ]
+      },
+      {
+        "name": "Phase 4: Monitoring & Iteration",
+        "timeframe": "Ongoing",
+        "items": [
+          "Add Google API key for CrUX/PSI/GSC and Moz key for backlinks; re-audit",
+          "Capture a drift baseline after Phase 1 fixes",
+          "Quarterly regulatory-accuracy review"
+        ]
+      }
+    ]
+  },
+  "artifacts": {
+    "findings_dir": "findings/",
+    "screenshots_dir": "screenshots/"
+  }
+}
